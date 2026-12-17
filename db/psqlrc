@@ -8,5 +8,7 @@
 \unset has_user_rc
 
 -- Must be off for contention practice: an error inside a transaction should abort
--- the whole transaction, like it does in a real app. See README.
+-- the whole transaction, like it does in a real app. With "interactive" (common in
+-- ~/.psqlrc), psql silently savepoints each statement and the transaction carries on.
+-- Note: `psql -v ON_ERROR_ROLLBACK=off` can't do this, since ~/.psqlrc is read after -v.
 \set ON_ERROR_ROLLBACK off
