@@ -1,0 +1,12 @@
+-- psql startup file used by `scripts/db.sh psql` instead of ~/.psqlrc.
+-- Loads your personal ~/.psqlrc (if any), then forces settings this project needs.
+
+\set has_user_rc `test -f "$HOME/.psqlrc" && echo true || echo false`
+\if :has_user_rc
+  \i ~/.psqlrc
+\endif
+\unset has_user_rc
+
+-- Must be off for contention practice: an error inside a transaction should abort
+-- the whole transaction, like it does in a real app. See README.
+\set ON_ERROR_ROLLBACK off
