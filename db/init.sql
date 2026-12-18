@@ -25,6 +25,12 @@ CREATE DATABASE :"app_db" OWNER :"app_user";
 
 -- 3. Switch into the new db and act as the app role, so it owns every table it creates.
 \connect :app_db
+
+-- pgrowlocks: lists locked rows of a table (pg_locks doesn't show row locks).
+--   select * from pgrowlocks('seats');
+-- Not a trusted extension, so create it as superuser, before SET ROLE.
+CREATE EXTENSION IF NOT EXISTS pgrowlocks;
+
 SET ROLE :"app_user";
 
 \ir schema.sql

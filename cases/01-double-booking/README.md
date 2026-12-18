@@ -64,3 +64,4 @@ scripts/db.sh psql -c "select * from bookings"
 | Fix | Idea |
 |---|---|
 | [conditional-write](conditional-write/) | put the check into the `UPDATE` itself: `... and status = 'available'` |
+| [pessimistic locking](pessimitic-locking/) | lock the rows you read (`select ... for update`), decide in app code, write, commit |

@@ -6,7 +6,7 @@ A playground for hands-on system design practice: runnable study cases.
 
 | Case | Solutions |
 |---|---|
-| [01 · Double booking](cases/01-double-booking/) | [conditional write](cases/01-double-booking/conditional-write/) |
+| [01 · Double booking](cases/01-double-booking/) | [conditional write](cases/01-double-booking/conditional-write/), [pessimistic locking](cases/01-double-booking/pessimitic-locking/) |
 
 Each case folder has a `README.md` describing the problem, a `problem/` folder reproducing it, and one folder per solution.
 
