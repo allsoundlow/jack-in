@@ -82,8 +82,8 @@ From the repo root:
 
 ```sh
 scripts/db.sh run cases/reset.sql
-scripts/db.sh run cases/01-double-booking/pessimitic-locking/q1.sql &
-sleep 1; scripts/db.sh run cases/01-double-booking/pessimitic-locking/q2.sql; wait
+scripts/db.sh run cases/01-double-booking/pessimistic-locking/q1.sql &
+sleep 1; scripts/db.sh run cases/01-double-booking/pessimistic-locking/q2.sql; wait
 ```
 
 Expected: q1 `UPDATE 4`. q2 waits ~9s, then `UPDATE 0`.
@@ -111,7 +111,7 @@ from pg_stat_activity where wait_event_type = 'Lock';
 - **Locks too much:** 10 seats locked to book 4. Buyers of A-5 … A-10 wait too. Without the row filter, the whole event is serialized. Keep the scope small.
 - **Locks for too long:** everyone behind the lock waits for the whole transaction (10s here). Never call slow I/O, such as a payment API, while holding it.
 - **Every transaction pays,** even when nobody else is booking.
-- **Deadlocks** (not shown here): two transactions locking the same rows in opposite order. Lock in a fixed order (`order by id`) and retry on `deadlock detected`.
+- **Deadlocks:** two transactions locking the same rows in opposite order. Lock in a fixed order (`order by id`) and retry on `deadlock detected`. See [`deadlock/`](deadlock/).
 
 ## When to use
 
